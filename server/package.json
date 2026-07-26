@@ -1,0 +1,53 @@
+{
+    "private": true,
+    "scripts": {
+        "build": "tsc",
+        "start:api": "NODE_ENV=production node --enable-source-maps dist/server/src/apiServer.js --api-server",
+        "start:game": "NODE_ENV=production node --enable-source-maps dist/server/src/gameServer.js --game-server",
+        "start:dev": "NODE_ENV=production node --enable-source-maps dist/server/src/devServer.js",
+        "dev": "node -r ts-node/register --watch --watch-preserve-output --watch-path=../shared --watch-path=./src src/devServer.ts",
+        "dev:api": "node -r ts-node/register --watch --watch-preserve-output --watch-path=../shared --watch-path=./src src/apiServer.ts --api-server",
+        "dev:game": "node -r ts-node/register --watch --watch-preserve-output --watch-path=../shared --watch-path=./src src/gameServer.ts --game-server",
+        "test:duel": "node -r ts-node/register src/duelSmokeTest.ts",
+        "test:duel-lobby": "node -r ts-node/register src/duelLobbySmokeTest.ts",
+        "test:admin": "node -r ts-node/register src/adminSmokeTest.ts",
+        "test:ipv6": "node -r ts-node/register src/ipv6SmokeTest.ts",
+        "test:potato": "node -r ts-node/register src/potatoSmokeTest.ts",
+        "bot": "node -r ts-node/register src/smartBot.ts",
+        "test:bot-input": "node -r ts-node/register src/smartBotInputSmokeTest.ts",
+        "test:duel-vision": "node -r ts-node/register src/duelVisionSmokeTest.ts",
+        "test:all-modes": "node -r ts-node/register src/allModesSmokeTest.ts",
+        "test:spectator-autofill": "node -r ts-node/register src/spectatorAutoFillSmokeTest.ts",
+        "test:loot-ai": "node -r ts-node/register src/lootStrategySmokeTest.ts",
+        "test:bot-brain": "node -r ts-node/register src/smartBotBrainSmokeTest.ts",
+        "test:faction-autofill": "node -r ts-node/register src/factionAutoFillSmokeTest.ts",
+        "test:bot-combat-heal": "node -r ts-node/register src/botCombatHealSmokeTest.ts",
+        "test:resource-sweep": "node -r ts-node/register src/resourceSweepSmokeTest.ts",
+        "test:loot-safety": "node -r ts-node/register src/lootSafetySmokeTest.ts",
+        "test:aim-control": "node -r ts-node/register src/aimControlSmokeTest.ts",
+        "test:special-roles": "node -r ts-node/register src/specialRoleSmokeTest.ts",
+        "test:gameplay-roles": "node -r ts-node/register src/gameplayRoleSmokeTest.ts",
+        "test:integrated-spec": "node -r ts-node/register src/integratedLogicSpecSmokeTest.ts",
+        "test:faction-airdrop-container": "node -r ts-node/register src/factionAirdropContainerSmokeTest.ts",
+        "test:admin-auth": "node -r ts-node/register src/adminAuthSmokeTest.ts",
+        "test:bot-autofill-config": "node -r ts-node/register src/botAutoFillConfigSmokeTest.ts",
+        "test:navigation-recovery": "node -r ts-node/register src/navigationRecoverySmokeTest.ts",
+        "test:room-lifecycle": "node -r ts-node/register src/roomLifecycleSmokeTest.ts",
+        "test:revive-coordination": "node -r ts-node/register src/reviveCoordinationSmokeTest.ts",
+        "test:spectator-difficulty": "node -r ts-node/register src/spectatorDifficultySmokeTest.ts",
+        "test:cpu-load": "node -r ts-node/register src/cpuLoadControlSmokeTest.ts",
+        "test:gas-escape": "node -r ts-node/register src/gasEscapeSmokeTest.ts",
+        "test:combat-tactics": "node -r ts-node/register src/combatTacticsSmokeTest.ts",
+        "test:v22-resource-combat": "node -r ts-node/register src/v22ResourceCombatSmokeTest.ts"
+    },
+    "dependencies": {
+        "nanotimer": "^0.3.15",
+        "typescript": "^5.6.3",
+        "uWebSockets.js": "https://github.com/uNetworking/uWebSockets.js/archive/v20.49.0.tar.gz"
+    },
+    "devDependencies": {
+        "@types/nanotimer": "^0.3.2",
+        "@types/node": "^20.17.1",
+        "ts-node": "^10.9.2"
+    }
+}

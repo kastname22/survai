@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="zh-CN">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <meta name="color-scheme" content="dark" />
+        <title>Surviv.io 控制台</title>
+        <link rel="stylesheet" href="/admin/admin.css" />
+    </head>
+    <body>
+        <div class="ambient ambient-one"></div>
+        <div class="ambient ambient-two"></div>
+
+        <section id="login-view" class="login-shell">
+            <form id="login-form" class="login-card">
+                <div class="brand-mark" aria-hidden="true">
+                    <span></span><span></span>
+                </div>
+                <p class="eyebrow">SERVER OPERATIONS</p>
+                <h1>Surviv.io 控制台</h1>
+                <p class="login-copy">输入管理员密码后才能进入服务器控制台。密码只用于建立当前标签页的管理会话。</p>
+                <label for="password-input">管理员密码</label>
+                <input
+                    id="password-input"
+                    type="password"
+                    autocomplete="current-password"
+                    placeholder="输入管理员密码"
+                />
+                <p id="login-error" class="form-error" role="alert"></p>
+                <button class="primary-button" type="submit">登录后台</button>
+                <p class="security-note">登录会话只保存在当前浏览器标签页中；关闭标签页后需要重新登录。</p>
+            </form>
+        </section>
+
+        <div id="dashboard" class="dashboard" hidden>
+            <aside class="sidebar">
+                <a class="logo" href="/" aria-label="返回游戏">
+                    <span class="logo-target" aria-hidden="true"></span>
+                    <span><strong>SURVIV</strong><small>CONTROL</small></span>
+                </a>
+                <nav aria-label="后台导航">
+                    <a class="nav-item active" href="#overview">
+                        <span class="nav-icon">⌁</span>总览
+                    </a>
+                    <a class="nav-item" href="#rooms">
+                        <span class="nav-icon">◫</span>房间
+                    </a>
+                    <a class="nav-item" href="#bots">
+                        <span class="nav-icon">AI</span>人机补入
+                    </a>
+                    <a class="nav-item" href="#modes">
+                        <span class="nav-icon">◇</span>模式
+                    </a>
+                    <a class="nav-item" href="#announcement">
+                        <span class="nav-icon">▤</span>主页公告
+                    </a>
+                </nav>
+                <div class="sidebar-footer">
+                    <div class="connection-state">
+                        <span class="pulse-dot"></span>
+                        <span><small>连接状态</small><strong>在线</strong></span>
+                    </div>
+                    <button id="logout-button" class="ghost-button" type="button">退出后台</button>
+                </div>
+            </aside>
+
+            <main>
+                <header class="topbar">
+                    <div>
+                        <p class="eyebrow">GAME SERVER</p>
+                        <h1>运行总览</h1>
+                    </div>
+                    <div class="topbar-actions">
+                        <span id="last-updated" class="last-updated">等待同步</span>
+                        <button id="refresh-button" class="icon-button" type="button" title="立即刷新">↻</button>
+                        <a class="play-button" href="/">进入游戏</a>
+                    </div>
+                </header>
+
+                <section id="overview" class="content-section">
+                    <div class="status-strip">
+                        <div class="status-title">
+                            <span class="pulse-dot"></span>
+                            <div><strong>服务器运行正常</strong><small id="server-address">—</small></div>
+                        </div>
+                        <div class="server-tags">
+                            <span id="server-version">v—</span>
+                            <span id="server-region">区域 —</span>
+                            <span id="server-process">— 模式</span>
+                            <span id="server-uptime">运行 —</span>
+                        </div>
+                    </div>
+
+                    <div class="metric-grid">
+                        <article class="metric-card accent-green">
+                            <div class="metric-label"><span>真人玩家</span><span class="metric-icon">●</span></div>
+                            <strong id="human-player-count">—</strong>
+                            <small><b id="spectator-count">—</b> 名纯观众</small>
+                        </article>
+                        <article class="metric-card accent-cyan">
+                            <div class="metric-label"><span>AI 玩家</span><span class="metric-icon">AI</span></div>
+                            <strong id="ai-player-count">—</strong>
+                            <small>服务器控制的人机连接</small>
+                        </article>
+                        <article class="metric-card accent-blue">
+                            <div class="metric-label"><span>活跃房间</span><span class="metric-icon">◫</span></div>
+                            <strong id="game-count">—</strong>
+                            <small><b id="joinable-count">—</b> 个仍可加入</small>
+                        </article>
+                        <article class="metric-card accent-orange">
+                            <div class="metric-label"><span>内存占用</span><span class="metric-icon">▥</span></div>
+                            <strong id="memory-rss">—</strong>
+                            <small>RSS / <b id="memory-heap">—</b> 堆内存</small>
+                        </article>
+                        <article class="metric-card accent-violet">
+                            <div class="metric-label"><span>已配置模式</span><span class="metric-icon">◇</span></div>
+                            <strong id="mode-count">—</strong>
+                            <small><b id="enabled-mode-count">—</b> 个公开启用</small>
+                        </article>
+                    </div>
+                </section>
+
+                <section id="rooms" class="content-section panel-section">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">ROOMS</p><h2>房间管理</h2></div>
+                        <form id="create-game-form" class="create-form">
+                            <label class="sr-only" for="mode-select">选择模式</label>
+                            <select id="mode-select"></select>
+                            <button class="primary-button compact" type="submit">＋ 创建房间</button>
+                        </form>
+                    </div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr><th>房间 ID</th><th>地图 / 队伍</th><th>真人 / AI / 观众</th><th>运行时间</th><th>状态</th><th></th></tr>
+                            </thead>
+                            <tbody id="games-body"></tbody>
+                        </table>
+                        <div id="empty-games" class="empty-state" hidden>
+                            <span>◎</span><strong>还没有活跃房间</strong><small>从右上方选择一个模式并创建。</small>
+                        </div>
+                    </div>
+                </section>
+
+
+                <section id="bots" class="content-section panel-section">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">BOT AUTO FILL</p><h2>人机自动补入</h2></div>
+                        <span class="announcement-help">保存后立即影响后续加入的人机；不会踢出已经进入的AI</span>
+                    </div>
+                    <form id="bot-autofill-form" class="bot-autofill-panel">
+                        <div class="bot-autofill-toolbar">
+                            <label for="bot-global-interval">
+                                <span>统一加入间隔</span>
+                                <span class="number-suffix">
+                                    <input id="bot-global-interval" type="number" min="0.5" max="60" step="0.5" inputmode="decimal" />
+                                    <span>秒</span>
+                                </span>
+                            </label>
+                            <button id="apply-global-interval" class="ghost-button compact" type="button">应用到全部模式</button>
+                            <label for="bot-ordinary-limit">
+                                <span>单/双/四排统一AI上限</span>
+                                <input id="bot-ordinary-limit" type="number" min="0" max="100" step="1" inputmode="numeric" />
+                            </label>
+                            <button id="save-bot-autofill" class="primary-button compact" type="submit" disabled>保存AI补入配置</button>
+                        </div>
+                        <p class="bot-config-note">单排、双排和四排共用同一个AI硬上限；各模式仍可单独设置加入间隔和房间补齐目标。50v50继续使用独立的双方AI总上限，且必须为偶数。</p>
+                        <div id="bot-autofill-grid" class="bot-autofill-grid"></div>
+                    </form>
+                    <form id="change-password-form" class="password-change-panel">
+                        <div>
+                            <strong>修改后台密码</strong>
+                            <small>密码会以明文保存在服务器根目录的 survivio-admin-auth.json；修改后所有后台会话会失效。</small>
+                        </div>
+                        <input id="current-password" type="password" autocomplete="current-password" placeholder="当前密码" required minlength="8" maxlength="128" />
+                        <input id="new-password" type="password" autocomplete="new-password" placeholder="新密码（至少8位）" required minlength="8" maxlength="128" />
+                        <input id="confirm-password" type="password" autocomplete="new-password" placeholder="再次输入新密码" required minlength="8" maxlength="128" />
+                        <button class="ghost-button compact" type="submit">修改密码</button>
+                    </form>
+                </section>
+
+                <section id="modes" class="content-section panel-section">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">PLAYLISTS</p><h2>模式配置</h2></div>
+                    </div>
+                    <form id="duel-weapon-form" class="duel-config-panel">
+                        <div class="duel-config-heading">
+                            <div>
+                                <span class="duel-config-icon" aria-hidden="true">1v1</span>
+                                <div>
+                                    <h3>1v1 初始装备配置</h3>
+                                    <p>配置武器、激素、头盔、防弹衣和投掷物。保存后仅影响新创建的1v1房间。</p>
+                                </div>
+                            </div>
+                            <span id="duel-weapon-count" class="catalog-count">— 种武器</span>
+                        </div>
+                        <div class="duel-weapon-slots">
+                            <button class="duel-weapon-card" type="button" data-duel-slot="0">
+                                <span class="weapon-slot-label">1号武器</span>
+                                <span class="selected-weapon-image"><img id="duel-weapon-image-0" alt="" /></span>
+                                <span id="duel-weapon-name-0" class="selected-weapon-name">等待同步</span>
+                                <span id="duel-weapon-meta-0" class="selected-weapon-meta">—</span>
+                                <span class="change-weapon">更换武器</span>
+                            </button>
+                            <button class="duel-weapon-card" type="button" data-duel-slot="1">
+                                <span class="weapon-slot-label">2号武器</span>
+                                <span class="selected-weapon-image"><img id="duel-weapon-image-1" alt="" /></span>
+                                <span id="duel-weapon-name-1" class="selected-weapon-name">等待同步</span>
+                                <span id="duel-weapon-meta-1" class="selected-weapon-meta">—</span>
+                                <span class="change-weapon">更换武器</span>
+                            </button>
+                            <div class="duel-config-actions">
+                                <strong>对战规则</strong>
+                                <span>两名玩家获得相同武器</span>
+                                <span>每小局重新发放满弹匣</span>
+                                <span>弹药仍为无限供应</span>
+                                <button id="save-duel-weapons" class="primary-button compact" type="submit" disabled>保存1v1配置</button>
+                            </div>
+                        </div>
+                        <div class="duel-loadout-settings">
+                            <div class="duel-basic-settings">
+                                <label class="duel-setting-card toggle-setting" for="duel-adrenaline-enabled">
+                                    <span class="duel-setting-icon boost-icon" aria-hidden="true">⚡</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>启用激素</strong>
+                                        <small>关闭后开局激素为0，并禁用汽水和止痛药</small>
+                                    </span>
+                                    <input id="duel-adrenaline-enabled" class="duel-toggle" type="checkbox" />
+                                </label>
+                                <label class="duel-setting-card toggle-setting" for="duel-ai-enabled">
+                                    <span class="duel-setting-icon" aria-hidden="true">AI</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>默认 AI 对手</strong>
+                                        <small>私人1v1大厅可由一名玩家直接开始</small>
+                                    </span>
+                                    <input id="duel-ai-enabled" class="duel-toggle" type="checkbox" />
+                                </label>
+                                <label class="duel-setting-card" for="duel-ai-difficulty">
+                                    <span class="duel-setting-icon" aria-hidden="true">◆</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>AI 难度</strong>
+                                        <small>普通、困难或Pro</small>
+                                    </span>
+                                    <select id="duel-ai-difficulty" class="duel-setting-control">
+                                                                                <option value="normal">普通</option>
+                                        <option value="hard">困难</option>
+                                        <option value="pro">Pro</option>
+                                    </select>
+                                </label>
+                                <label class="duel-setting-card" for="duel-boost">
+                                    <span class="duel-setting-icon boost-icon" aria-hidden="true">⚡</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>初始肾上腺素</strong>
+                                        <small>每小局出生时的激素值（0–100）</small>
+                                    </span>
+                                    <span class="duel-setting-control number-suffix">
+                                        <input id="duel-boost" type="number" min="0" max="100" step="1" inputmode="numeric" />
+                                        <span>%</span>
+                                    </span>
+                                </label>
+                                <label class="duel-setting-card" for="duel-helmet-level">
+                                    <span class="duel-setting-icon helmet-icon" aria-hidden="true">●</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>头盔等级</strong>
+                                        <small>设置每小局出生时装备的头盔</small>
+                                    </span>
+                                    <select id="duel-helmet-level" class="duel-setting-control">
+                                        <option value="0">0级 · 无头盔</option>
+                                        <option value="1">1级头盔</option>
+                                        <option value="2">2级头盔</option>
+                                        <option value="3">3级头盔</option>
+                                    </select>
+                                </label>
+                                <label class="duel-setting-card" for="duel-chest-level">
+                                    <span class="duel-setting-icon armor-icon" aria-hidden="true">◆</span>
+                                    <span class="duel-setting-copy">
+                                        <strong>防弹衣等级</strong>
+                                        <small>设置每小局出生时装备的防弹衣</small>
+                                    </span>
+                                    <select id="duel-chest-level" class="duel-setting-control">
+                                        <option value="0">0级 · 无防弹衣</option>
+                                        <option value="1">1级防弹衣</option>
+                                        <option value="2">2级防弹衣</option>
+                                        <option value="3">3级防弹衣</option>
+                                    </select>
+                                </label>
+                            </div>
+                            <div class="duel-throwable-heading">
+                                <div>
+                                    <strong>投掷物类别与数量</strong>
+                                    <small>设为 0 表示不发放；每小局开始时恢复到设定数量。</small>
+                                </div>
+                                <span>每类最多 99 个</span>
+                            </div>
+                            <div id="duel-throwables" class="duel-throwable-grid"></div>
+                        </div>
+                    </form>
+                    <div id="mode-grid" class="mode-grid"></div>
+                </section>
+
+                <section id="announcement" class="content-section panel-section">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">HOMEPAGE NEWS</p><h2>主页公告</h2></div>
+                        <span class="announcement-help">保存后刷新游戏主页即可看到</span>
+                    </div>
+                    <form id="announcement-form" class="announcement-panel">
+                        <div class="announcement-editor">
+                            <label for="announcement-heading">
+                                <span>公告栏名称</span>
+                                <input id="announcement-heading" maxlength="60" placeholder="例如：服务器公告" required />
+                            </label>
+                            <div class="announcement-short-fields">
+                                <label for="announcement-date">
+                                    <span>显示日期</span>
+                                    <input id="announcement-date" maxlength="60" placeholder="例如：2026年7月23日" />
+                                </label>
+                                <label for="announcement-title">
+                                    <span>公告标题</span>
+                                    <input id="announcement-title" maxlength="100" placeholder="例如：1v1大厅现已开放" required />
+                                </label>
+                            </div>
+                            <label for="announcement-body">
+                                <span>公告正文</span>
+                                <textarea id="announcement-body" maxlength="5000" rows="11" placeholder="输入主页公告内容。空一行可以分段。" required></textarea>
+                            </label>
+                            <div class="announcement-actions">
+                                <span id="announcement-character-count">0 / 5000</span>
+                                <button id="save-announcement" class="primary-button compact" type="submit" disabled>保存主页公告</button>
+                            </div>
+                        </div>
+                        <aside class="announcement-preview" aria-label="公告预览">
+                            <span class="preview-label">主页效果预览</span>
+                            <div class="preview-window">
+                                <h3 id="announcement-preview-heading">服务器公告</h3>
+                                <small id="announcement-preview-date"></small>
+                                <strong id="announcement-preview-title">公告标题</strong>
+                                <div id="announcement-preview-body"></div>
+                            </div>
+                        </aside>
+                    </form>
+                </section>
+            </main>
+        </div>
+
+        <div id="weapon-picker" class="weapon-picker" hidden>
+            <section class="weapon-picker-dialog" role="dialog" aria-modal="true" aria-labelledby="weapon-picker-title">
+                <header class="weapon-picker-header">
+                    <div><p class="eyebrow">DUEL LOADOUT</p><h2 id="weapon-picker-title">选择武器</h2></div>
+                    <button id="close-weapon-picker" class="picker-close" type="button" aria-label="关闭武器选择">×</button>
+                </header>
+                <div class="weapon-picker-filters">
+                    <label>
+                        <span>搜索</span>
+                        <input id="weapon-search" type="search" autocomplete="off" placeholder="输入枪械名称，例如 M4A1" />
+                    </label>
+                    <label>
+                        <span>武器类型</span>
+                        <select id="weapon-category"><option value="">全部类型</option></select>
+                    </label>
+                    <div class="weapon-tier-legend" aria-label="武器等级图例">
+                        <span>等级</span>
+                        <b class="weapon-tier-label" data-tier="S+">S+</b>
+                        <b class="weapon-tier-label" data-tier="S">S</b>
+                        <b class="weapon-tier-label" data-tier="A">A</b>
+                        <b class="weapon-tier-label" data-tier="B">B</b>
+                        <b class="weapon-tier-label" data-tier="C">C</b>
+                        <b class="weapon-tier-label" data-tier="D">D</b>
+                        <b class="weapon-tier-label" data-tier="unranked">未评级</b>
+                    </div>
+                </div>
+                <div id="weapon-catalog" class="weapon-catalog"></div>
+            </section>
+        </div>
+
+        <div id="toast" class="toast" role="status" aria-live="polite"></div>
+        <script src="/admin/admin.js" defer></script>
+    </body>
+</html>

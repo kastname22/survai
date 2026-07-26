@@ -1,0 +1,317 @@
+{
+    "network": {
+        "ipv6": true,
+        "ipv6Host": "::"
+    },
+    "modes": [
+        {
+            "mapName": "main",
+            "title": "Normal",
+            "teamMode": 1,
+            "enabled": true
+        },
+        {
+            "mapName": "main",
+            "title": "Normal",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "main",
+            "title": "Normal",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "duel",
+            "title": "1v1",
+            "teamMode": 1,
+            "enabled": true
+        },
+        {
+            "mapName": "potato",
+            "title": "Potato",
+            "teamMode": 1,
+            "enabled": true
+        },
+        {
+            "mapName": "potato",
+            "title": "Potato",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "potato",
+            "title": "Potato",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "desert",
+            "title": "Desert",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "desert",
+            "title": "Desert",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "desert",
+            "title": "Desert",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "faction",
+            "title": "50v50",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "woods",
+            "title": "Woods",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "woods",
+            "title": "Woods",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "woods",
+            "title": "Woods",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "savannah",
+            "title": "Savannah",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "savannah",
+            "title": "Savannah",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "savannah",
+            "title": "Savannah",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "cobalt",
+            "title": "Cobalt",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "cobalt",
+            "title": "Cobalt",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "cobalt",
+            "title": "Cobalt",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "turkey",
+            "title": "Turkey",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "turkey",
+            "title": "Turkey",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "turkey",
+            "title": "Turkey",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "halloween",
+            "title": "Halloween",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "halloween",
+            "title": "Halloween",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "halloween",
+            "title": "Halloween",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "snow",
+            "title": "Snow",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "snow",
+            "title": "Snow",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "snow",
+            "title": "Snow",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "main_spring",
+            "title": "Normal 春季",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "main_spring",
+            "title": "Normal 春季",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "main_spring",
+            "title": "Normal 春季",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "main_summer",
+            "title": "Normal 夏季",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "main_summer",
+            "title": "Normal 夏季",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "main_summer",
+            "title": "Normal 夏季",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "potato_spring",
+            "title": "Potato 春季",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "potato_spring",
+            "title": "Potato 春季",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "potato_spring",
+            "title": "Potato 春季",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_snow",
+            "title": "Woods 雪地",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_snow",
+            "title": "Woods 雪地",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_snow",
+            "title": "Woods 雪地",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_spring",
+            "title": "Woods 春季",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_spring",
+            "title": "Woods 春季",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_spring",
+            "title": "Woods 春季",
+            "teamMode": 4,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_summer",
+            "title": "Woods 夏季",
+            "teamMode": 1,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_summer",
+            "title": "Woods 夏季",
+            "teamMode": 2,
+            "enabled": false
+        },
+        {
+            "mapName": "woods_summer",
+            "title": "Woods 夏季",
+            "teamMode": 4,
+            "enabled": false
+        }
+    ],
+    "duel": {
+        "weapons": [
+            "ak47",
+            "m39"
+        ],
+        "boost": 100,
+        "helmetLevel": 2,
+        "chestLevel": 2,
+        "throwables": {
+            "frag": 1,
+            "mirv": 0,
+            "smoke": 0,
+            "strobe": 0,
+            "snowball": 0,
+            "potato": 0
+        },
+        "adrenalineEnabled": true,
+        "aiEnabled": false,
+        "aiDifficulty": "normal"
+    },
+    "announcement": {
+        "heading": "What's New!",
+        "date": "2026年7月23日",
+        "title": "1v1大厅现已开放",
+        "body": "本项目基于 NAMERIO/resurviv-public 修改，原项目使用 GNU GPL 第 3 版许可证发布。\n首次修改日期：2026-07-23\n最近更新日期：2026-07-23\n主要修改内容包括服务器配置、游戏内容、客户端界面、错误修复及部署兼容性修改。\n本修改版本继续使用 GNU GPL v3.0 许可证发布。详细修改记录请查看本项目的 Git 提交历史。",
+        "updatedAt": "2026-07-22T17:20:52.948Z"
+    }
+}
